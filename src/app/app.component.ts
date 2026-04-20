@@ -1,8 +1,20 @@
-import { Component } from '@angular/core';
-
+import { Component,OnInit } from '@angular/core';
+import { AuthService } from './auth/services/auth.service';
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html'
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
+  constructor(private authService: AuthService) { }
+  ngOnInit(): void {
+    this.authService.getCurrentUser().subscribe({
+      next: (res) => {
+        console.log('Current res:', res);
+      },
+      error: (error) => {
+        console.error('Error fetching current res:', error);
+        this.authService.setCurrentUser(null);
+      }
+    });
+  }
 }
